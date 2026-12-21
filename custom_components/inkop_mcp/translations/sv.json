@@ -1,0 +1,7 @@
+{
+  "config": {
+    "step": {"user": {"title": "Anslut inköpslistan", "data": {"url": "Inköpslistans basadress"}}},
+    "error": {"invalid_url": "Ange en giltig HTTP- eller HTTPS-adress.", "cannot_connect": "Det gick inte att nå inköpslistan."},
+    "abort": {"already_configured": "Adressen är redan konfigurerad."}
+  }
+}
