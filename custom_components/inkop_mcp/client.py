@@ -22,3 +22,17 @@ async def get_active(session, base_url: str) -> dict:
             or any(not isinstance(item, dict) for item in data['items'])):
         raise ValueError('Ogiltigt svar från inköpslistan')
     return data
+
+
+async def get_collection(session, base_url: str, name: str) -> list[dict]:
+    async with session.get(f'{base_url}/api/{name}', timeout=10) as response:
+        response.raise_for_status()
+        data = await response.json()
+    if not isinstance(data, list) or any(not isinstance(item, dict) for item in data):
+        raise ValueError(f'Ogiltigt svar för {name}')
+    return data
+
+
+async def mutate(session, base_url: str, method: str, path: str, data=None):
+    async with session.request(method, f'{base_url}/api{path}', json=data, timeout=10) as response:
+        response.raise_for_status()

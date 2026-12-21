@@ -17,11 +17,14 @@ class ShoppingListSensor(CoordinatorEntity, SensorEntity):
     def __init__(self, coordinator, entry_id):
         super().__init__(coordinator)
         self._attr_unique_id = f'{entry_id}_remaining'
+        self.entry_id = entry_id
 
     @property
     def native_value(self):
-        return sum(not item.get('is_checked', False) for item in self.coordinator.data['items'])
+        return sum(not item.get('is_checked', False) for item in self.coordinator.data['list']['items'])
 
     @property
     def extra_state_attributes(self):
-        return {'items': self.coordinator.data['items']}
+        data = self.coordinator.data
+        return {'items': data['list']['items'], 'products': data['products'], 'units': data['units'],
+                'last_synced': data['last_synced'], 'inkop_mcp_entry_id': self.entry_id}

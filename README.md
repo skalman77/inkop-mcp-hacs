@@ -11,12 +11,12 @@ En HACS-integration med ett medföljande Lovelace-kort för en separat installer
 
 ```yaml
 type: custom:inkop-mcp-card
-api_url: http://inkop-mcp.local:8000
-refresh_interval: 30
 ```
 
-Använd serverns verkliga adress i integrationen och kortet; exemplet kräver att värdnamnet går att slå upp. `refresh_interval` är valfritt och anges i sekunder, minst 10. Integrationen registrerar kortets JavaScript automatiskt. Ladda om webbläsaren efter installation eller uppdatering. Om resurser hanteras i YAML och kortet inte visas, lägg till `/inkop_mcp/inkop-mcp-card.js?v=1.0.0` som JavaScript-modul i Lovelace-resurserna.
+Välj kortet i kortväljaren eller använd YAML ovan. Finns flera instanser, lägg till `entity: sensor.din_inkopslista` med rätt sensors entitets-ID. Integrationen registrerar kortets JavaScript automatiskt. Efter uppdatering: starta om Home Assistant och ladda om webbläsaren. Om resurser hanteras i YAML och kortet inte visas, lägg till `/inkop_mcp/inkop-mcp-card.js?v=1.1.0` som JavaScript-modul i Lovelace-resurserna. Äldre kortkonfigurationer med `api_url` fungerar, men adressen används inte längre och kan tas bort.
+
+Sensorn innehåller aktiva `items` och `last_synced`. En vanlig `todo`-entitet finns också för Home Assistants att-göra-panel och Assist. Via tjänsterna `inkop_mcp.add_item`, `inkop_mcp.remove_item`, `inkop_mcp.set_checked`, `inkop_mcp.archive_list` och `inkop_mcp.refresh` kan listan användas i automationer. Ange `entity_id` för att välja sensor när flera instanser finns. `add_item` tar `name` och valfritt `quantity` och `unit`; `remove_item` tar radens `id` eller ett entydigt `name`. Kända produktnamn matchas mot katalogen och använder som standard `st`; tvetydiga namn behöver väljas i kortet. Namn som inte finns i katalogen blir fritext. `set_checked` tar `id` och `checked`.
 
 ## Nätverk och säkerhet
 
-Kortet anropar API:et från webbläsaren. Tillåt därför Home Assistants exakta sidorigin i serverns `CORS_ORIGINS`, exempelvis `https://homeassistant.example.org`. Om Home Assistant använder HTTPS behöver även API:et vara tillgängligt via HTTPS. Serverns API har ingen inbyggd autentisering; skydda det med nätverksregler eller en reverse proxy med åtkomstkontroll. Sensorn uppdateras var 30:e sekund och visas som otillgänglig om servern inte kan nås.
+Endast Home Assistant-servern behöver kunna nå inkop-mcp-servern. Kortet använder Home Assistants tillstånd och tjänster och behöver varken direkt åtkomst till API:et eller CORS-konfiguration. Serverns API har ingen inbyggd autentisering; skydda det med nätverksregler eller en reverse proxy med åtkomstkontroll. Sensorn uppdateras var 30:e sekund och visas som otillgänglig om servern inte kan nås.

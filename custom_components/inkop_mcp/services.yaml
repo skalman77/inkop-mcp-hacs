@@ -1,0 +1,90 @@
+add_item:
+  name: Lägg till vara
+  description: Lägg till en produkt eller fritext i den aktiva listan.
+  fields:
+    entity_id:
+      name: Inköpslistans sensor
+      selector:
+        entity:
+          domain: sensor
+    name:
+      name: Vara
+      required: true
+      selector:
+        text:
+    quantity:
+      name: Antal
+      default: 1
+      selector:
+        number:
+          min: 0.001
+          max: 100000000
+          mode: box
+    unit:
+      name: Enhet
+      selector:
+        text:
+    product_id:
+      name: Produkt-ID
+      selector:
+        number:
+          min: 1
+          max: 100000000
+          mode: box
+remove_item:
+  name: Ta bort vara
+  description: Ta bort en aktiv rad med ID eller ett entydigt namn.
+  fields:
+    entity_id:
+      name: Inköpslistans sensor
+      selector:
+        entity:
+          domain: sensor
+    id:
+      name: Rad-ID
+      selector:
+        number:
+          min: 1
+          max: 100000000
+          mode: box
+    name:
+      name: Vara
+      selector:
+        text:
+set_checked:
+  name: Bocka av vara
+  fields:
+    entity_id:
+      name: Inköpslistans sensor
+      selector:
+        entity:
+          domain: sensor
+    id:
+      name: Rad-ID
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 100000000
+          mode: box
+    checked:
+      name: Avbockad
+      required: true
+      selector:
+        boolean:
+archive_list:
+  name: Arkivera listan
+  fields:
+    entity_id:
+      name: Inköpslistans sensor
+      selector:
+        entity:
+          domain: sensor
+refresh:
+  name: Uppdatera listan
+  fields:
+    entity_id:
+      name: Inköpslistans sensor
+      selector:
+        entity:
+          domain: sensor
